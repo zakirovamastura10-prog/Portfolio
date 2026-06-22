@@ -1,0 +1,1151 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mohira Sirojiddinxonova | Portfolio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;700;800&family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://unpkg.com/scrollreveal"></script>
+
+    <style>
+        /* --- DESIGN SYSTEM & VARIABLES --- */
+        :root {
+            --bg-dark: #03001e;
+            --bg-deep: #050515;
+            --primary-neon: #00f2fe;
+            --secondary-neon: #4facfe;
+            --accent-pink: #f35588;
+            --purple-glow: #7f00ff;
+            --glass-bg: rgba(255, 255, 255, 0.03);
+            --glass-border: rgba(255, 255, 255, 0.08);
+            --cyber-shadow: 0 0 20px rgba(0, 242, 254, 0.2);
+            --font-cyber: 'Orbitron', sans-serif;
+            --font-main: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            cursor: none !important; /* Custom cursor mandatory */
+        }
+
+        html {
+            scroll-behavior: smooth;
+            overflow-x: hidden;
+            background-color: var(--bg-deep);
+            color: #fff;
+            font-family: var(--font-main);
+        }
+
+        /* --- CUSTOM CURSOR --- */
+        .custom-cursor {
+            width: 8px;
+            height: 8px;
+            background: var(--primary-neon);
+            border-radius: 50%;
+            position: fixed;
+            pointer-events: none;
+            z-index: 9999;
+            transform: translate(-50%, -50%);
+            box-shadow: 0 0 15px var(--primary-neon), 0 0 30px var(--primary-neon);
+            transition: width 0.1s, height 0.1s;
+        }
+        .custom-cursor-blur {
+            width: 40px;
+            height: 40px;
+            border: 1px solid var(--secondary-neon);
+            border-radius: 50%;
+            position: fixed;
+            pointer-events: none;
+            z-index: 9998;
+            transform: translate(-50%, -50%);
+            transition: transform 0.15s ease-out, background 0.3s;
+            background: rgba(0, 242, 254, 0.02);
+        }
+
+        /* --- LOADING SCREEN --- */
+        #loader {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: var(--bg-dark);
+            z-index: 10000;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            transition: opacity 0.5s ease;
+        }
+        .loader-spinner {
+            width: 80px;
+            height: 80px;
+            border: 4px solid transparent;
+            border-top: 4px solid var(--primary-neon);
+            border-right: 4px solid var(--accent-pink);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+        .loader-text {
+            margin-top: 20px;
+            font-family: var(--font-cyber);
+            letter-spacing: 3px;
+            color: #fff;
+            animation: pulse 1.5s infinite;
+        }
+
+        /* --- CYBERPUNK BACKGROUND ANIMATION --- */
+        .bg-canvas {
+            position: fixed;
+            top: 0; left: 0; width: 100vw; height: 100vh;
+            z-index: -2;
+            background: linear-gradient(135deg, #03001e 0%, #7303c0 50%, #ec38bc 100%);
+            background-size: 400% 400%;
+            animation: gradientBg 15s ease infinite;
+            opacity: 0.4;
+        }
+        .nebula-overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100vw; height: 100vh;
+            z-index: -1;
+            background: radial-gradient(circle at 50% 50%, rgba(127, 0, 255, 0.15), transparent 60%);
+            pointer-events: none;
+        }
+
+        /* --- SCROLLBAR --- */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: var(--bg-deep); }
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(var(--primary-neon), var(--purple-glow));
+            border-radius: 4px;
+        }
+
+        /* --- GLOBAL UI & GLASSMORPHISM --- */
+        .glass-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid var(--glass-border);
+            border-radius: 24px;
+            transition: all 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+        .glass-card:hover {
+            border-color: var(--primary-neon);
+            box-shadow: 0 0 30px rgba(0, 242, 254, 0.15);
+            transform: translateY(-5px);
+        }
+        .neon-text-blue {
+            color: var(--primary-neon);
+            text-shadow: 0 0 10px rgba(0, 242, 254, 0.5);
+        }
+        .section-title {
+            font-family: var(--font-cyber);
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 3rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            background: linear-gradient(90deg, #fff, var(--primary-neon));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* --- NAVBAR --- */
+        nav {
+            position: fixed;
+            top: 0; width: 100%;
+            padding: 20px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 900;
+            background: rgba(5, 5, 21, 0.6);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--glass-border);
+        }
+        .logo {
+            font-family: var(--font-cyber);
+            font-weight: 900;
+            font-size: 1.5rem;
+            text-decoration: none;
+            color: #fff;
+            background: linear-gradient(45deg, var(--primary-neon), var(--accent-pink));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .nav-links { display: flex; list-style: none; gap: 30px; }
+        .nav-links a {
+            text-decoration: none;
+            color: rgba(255,255,255,0.7);
+            font-weight: 500;
+            transition: 0.3s;
+            font-family: var(--font-cyber);
+            font-size: 0.9rem;
+        }
+        .nav-links a:hover { color: var(--primary-neon); text-shadow: var(--cyber-shadow); }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 8%;
+            position: relative;
+            overflow: hidden;
+            padding-top: 80px;
+        }
+        .hero-content { max-width: 55%; z-index: 10; }
+        .hero-title {
+            font-family: var(--font-cyber);
+            font-size: 4rem;
+            font-weight: 900;
+            line-height: 1.1;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, #fff 30%, var(--primary-neon), var(--accent-pink));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .hero-tags { display: flex; flex-direction: column; gap: 8px; margin-bottom: 20px; }
+        .tag-badge {
+            font-family: var(--font-cyber);
+            font-size: 1.1rem;
+            color: var(--primary-neon);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .hero-desc {
+            font-size: 1.1rem;
+            color: rgba(255, 255, 255, 0.7);
+            line-height: 1.6;
+            margin-bottom: 35px;
+        }
+        .btn-container { display: flex; gap: 20px; }
+        .btn {
+            padding: 14px 30px;
+            border-radius: 50px;
+            font-family: var(--font-cyber);
+            font-weight: 700;
+            text-decoration: none;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        .btn-primary {
+            background: linear-gradient(45deg, var(--primary-neon), var(--secondary-neon));
+            color: #000;
+            box-shadow: 0 5px 20px rgba(0, 242, 254, 0.4);
+        }
+        .btn-primary:hover {
+            box-shadow: 0 0 35px var(--primary-neon);
+            transform: scale(1.03);
+        }
+        .btn-secondary {
+            border: 1px solid var(--glass-border);
+            color: #fff;
+            background: var(--glass-bg);
+            backdrop-filter: blur(5px);
+        }
+        .btn-secondary:hover {
+            border-color: var(--accent-pink);
+            box-shadow: 0 0 20px rgba(243, 85, 136, 0.3);
+            color: var(--accent-pink);
+        }
+
+        /* --- 3D HERO IMAGE (AVATAR) --- */
+        .hero-img-container {
+            position: relative;
+            width: 400px;
+            height: 400px;
+            perspective: 1000px;
+            z-index: 10;
+        }
+        .hero-glass-frame {
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(20px);
+            border-radius: 30px;
+            border: 1px solid rgba(255,255,255,0.15);
+            padding: 20px;
+            box-shadow: 0 0 40px rgba(0, 242, 254, 0.25), inset 0 0 20px rgba(255,255,255,0.05);
+            transition: transform 0.5s cubic-bezier(0.25, 1, 0.5, 1);
+            transform-style: preserve-3d;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        /* Имитация генерации фото через векторный Hi-Tech паттерн с неоновым свечением */
+        .avatar-placeholder {
+            width: 100%;
+            height: 100%;
+            border-radius: 20px;
+            background: linear-gradient(135deg, #111 0%, #222 100%);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            border: 1px solid rgba(0, 242, 254, 0.3);
+        }
+        .avatar-placeholder i {
+            font-size: 6rem;
+            color: var(--primary-neon);
+            text-shadow: 0 0 30px var(--primary-neon);
+            animation: float 4s ease-in-out infinite;
+        }
+        .avatar-scanlines {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 242, 254, 0.15) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06));
+            background-size: 100% 4px, 6px 100%;
+            pointer-events: none;
+        }
+
+        /* --- ABOUT ME SECTION --- */
+        .section-padding { padding: 100px 8%; }
+        .about-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+        .about-card {
+            padding: 30px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+        .about-card i {
+            font-size: 2.5rem;
+            background: linear-gradient(45deg, var(--primary-neon), var(--purple-glow));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .about-card h3 { font-family: var(--font-cyber); font-size: 1.1rem; margin-bottom: 5px; letter-spacing: 1px; }
+        .about-card p { color: rgba(255,255,255,0.6); font-size: 0.95rem; }
+
+        /* --- SKILLS SECTION --- */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 30px;
+        }
+        .skill-card { padding: 35px 30px; text-align: center; position: relative;}
+        .skill-icon { font-size: 3.5rem; margin-bottom: 20px; transition: 0.3s; }
+        .skill-card:hover .skill-icon { transform: scale(1.1); filter: drop-shadow(0 0 15px currentColor); }
+        .skill-name { font-family: var(--font-cyber); font-weight: 700; margin-bottom: 15px; }
+        .progress-bar-wrap {
+            background: rgba(255,255,255,0.05);
+            border-radius: 10px;
+            height: 8px;
+            width: 100%;
+            overflow: hidden;
+            position: relative;
+        }
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, var(--secondary-neon), var(--primary-neon));
+            border-radius: 10px;
+            width: 0%; /* Animated via JS */
+            transition: width 1.5s cubic-bezier(0.1, 1, 0.1, 1);
+            box-shadow: 0 0 10px var(--primary-neon);
+        }
+
+        /* --- PROJECTS SECTION --- */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+        }
+        .project-card {
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+        .project-img-sim {
+            height: 200px;
+            width: 100%;
+            background: linear-gradient(45deg, #111, #1a1a3a);
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-bottom: 1px solid var(--glass-border);
+        }
+        .project-img-sim i { font-size: 4rem; color: rgba(255,255,255,0.15); transition: 0.4s; }
+        .project-card:hover .project-img-sim i { color: var(--primary-neon); filter: drop-shadow(0 0 10px var(--primary-neon)); }
+        .project-tech-floating {
+            position: absolute;
+            bottom: 10px; right: 10px;
+            display: flex; gap: 5px;
+        }
+        .tech-pill {
+            background: rgba(0,0,0,0.6);
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-size: 0.75rem;
+            font-family: var(--font-cyber);
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+        .project-info { padding: 25px; flex-grow: 1; display: flex; flex-direction: column; }
+        .project-title { font-family: var(--font-cyber); font-size: 1.3rem; margin-bottom: 10px; }
+        .project-desc { color: rgba(255,255,255,0.6); font-size: 0.9rem; line-height: 1.5; margin-bottom: 20px; flex-grow: 1; }
+
+        /* --- ACHIEVEMENTS COUNTER --- */
+        .achievements-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 25px;
+            text-align: center;
+        }
+        .achieve-card { padding: 40px 20px; }
+        .achieve-icon { font-size: 2.5rem; color: var(--accent-pink); margin-bottom: 15px; }
+        .counter {
+            font-family: var(--font-cyber);
+            font-size: 2.5rem;
+            font-weight: 900;
+            color: #fff;
+            margin-bottom: 10px;
+            display: block;
+        }
+        .achieve-text { font-size: 0.9rem; color: rgba(255,255,255,0.7); font-family: var(--font-cyber); }
+
+        /* --- TIMELINE --- */
+        .timeline-container {
+            position: relative;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        .timeline-container::after {
+            content: '';
+            position: absolute;
+            width: 2px; background: linear-gradient(var(--primary-neon), var(--accent-pink));
+            top: 0; bottom: 0; left: 50%;
+            margin-left: -1px;
+        }
+        .timeline-item {
+            padding: 10px 40px;
+            position: relative;
+            width: 50%;
+        }
+        .timeline-item.left { left: 0; }
+        .timeline-item.right { left: 50%; }
+        .timeline-dot {
+            width: 16px; height: 16px;
+            position: absolute;
+            background: var(--bg-deep);
+            border: 3px solid var(--primary-neon);
+            border-radius: 50%;
+            top: 15px; z-index: 10;
+            box-shadow: 0 0 10px var(--primary-neon);
+        }
+        .left .timeline-dot { right: -8px; }
+        .right .timeline-dot { left: -8px; }
+        .timeline-content { padding: 25px; position: relative; }
+        .timeline-date {
+            font-family: var(--font-cyber);
+            color: var(--accent-pink);
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        /* --- MUSIC SECTION (PLAYER STYLE) --- */
+        .music-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        .player-card {
+            padding: 25px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+        .player-disk {
+            width: 70px; height: 70px;
+            border-radius: 50%;
+            background: linear-gradient(45deg, #111, #333);
+            display: flex; align-items: center; justify-content: center;
+            border: 2px dashed var(--primary-neon);
+            animation: spin 8s linear infinite;
+        }
+        .player-disk i { color: var(--primary-neon); font-size: 1.5rem; }
+        .player-controls { display: flex; gap: 15px; margin-top: 10px; color: rgba(255,255,255,0.6); }
+        .player-controls i:hover { color: var(--primary-neon); }
+
+        /* --- SPORT SECTION --- */
+        .sport-container {
+            display: flex;
+            align-items: center;
+            gap: 50px;
+            background: rgba(255,255,255,0.02);
+            padding: 40px;
+            border-radius: 30px;
+            border: 1px solid var(--glass-border);
+        }
+        .sport-graphic {
+            flex: 1;
+            height: 250px;
+            background: linear-gradient(135deg, rgba(127, 0, 255, 0.2), rgba(243, 85, 136, 0.2));
+            border-radius: 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            border: 1px solid rgba(243, 85, 136, 0.3);
+            text-align: center;
+            padding: 20px;
+        }
+        .sport-graphic i { font-size: 4rem; color: var(--accent-pink); text-shadow: 0 0 20px var(--accent-pink); margin-bottom: 15px;}
+        .sport-info { flex: 1.5; }
+        .sport-motto { font-style: italic; color: rgba(255,255,255,0.8); line-height: 1.6; margin-top: 15px;}
+
+        /* --- CONTACT SECTION & CYBER BUTTON --- */
+        .contact-wrapper {
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 40px;
+        }
+        .form-group { position: relative; margin-bottom: 30px; }
+        .form-input {
+            width: 100%;
+            padding: 15px 20px;
+            background: rgba(255,255,255,0.02);
+            border: 1px solid var(--glass-border);
+            border-radius: 12px;
+            color: #fff;
+            font-family: var(--font-main);
+            font-size: 1rem;
+            transition: 0.3s;
+        }
+        .form-input:focus {
+            outline: none;
+            border-color: var(--primary-neon);
+            box-shadow: 0 0 15px rgba(0, 242, 254, 0.2);
+            background: rgba(255,255,255,0.05);
+        }
+        .form-group label {
+            position: absolute;
+            left: 20px; top: 15px;
+            color: rgba(255,255,255,0.4);
+            transition: 0.3s;
+            pointer-events: none;
+        }
+        .form-input:focus ~ label,
+        .form-input:not(:placeholder-shown) ~ label {
+            top: -22px; left: 10px; font-size: 0.8rem; color: var(--primary-neon);
+        }
+        
+        /* THE FUTURISTIC TELEGRAM BUTTON */
+        .tg-btn-wrap { display: flex; justify-content: center; margin-top: 40px; }
+        .tg-cyber-btn {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            padding: 20px 40px;
+            background: rgba(0, 0, 0, 0.6);
+            border: 2px solid var(--primary-neon);
+            border-radius: 15px;
+            color: #fff;
+            font-family: var(--font-cyber);
+            text-decoration: none;
+            font-weight: 900;
+            letter-spacing: 2px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 0 20px rgba(0, 242, 254, 0.3);
+            animation: pulseGlow 2.5s infinite;
+            transition: 0.3s;
+        }
+        .tg-cyber-btn::before {
+            content: '';
+            position: absolute;
+            top: 0; left: -100%; width: 100%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: 0.5s;
+        }
+        .tg-cyber-btn:hover::before { left: 100%; }
+        .tg-cyber-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 40px var(--primary-neon);
+            text-shadow: 0 0 10px #fff;
+        }
+        .tg-icon-box {
+            width: 45px; height: 45px;
+            background: var(--primary-neon);
+            border-radius: 10px;
+            display: flex; align-items: center; justify-content: center;
+            color: #000; font-size: 1.5rem;
+            box-shadow: 0 0 15px var(--primary-neon);
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            background: #02020d;
+            padding: 50px 8%;
+            border-top: 1px solid var(--glass-border);
+            text-align: center;
+        }
+        .footer-grid {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        .footer-info { text-align: left; }
+        .footer-info h4 { font-family: var(--font-cyber); margin-bottom: 5px; }
+        .footer-info p { color: rgba(255,255,255,0.5); font-size: 0.85rem; }
+        .copyright { font-size: 0.8rem; color: rgba(255,255,255,0.3); font-family: var(--font-cyber); }
+
+        /* --- ANIMATIONS DEFINITIONS --- */
+        @keyframes spin { 100% { transform: rotate(360deg); } }
+        @keyframes pulse { 0%, 100% { opacity: 0.6; } 50% { opacity: 1; } }
+        @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+        @keyframes gradientBg {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        @keyframes pulseGlow {
+            0%, 100% { box-shadow: 0 0 20px rgba(0, 242, 254, 0.3), inset 0 0 10px rgba(0, 242, 254, 0.2); }
+            50% { box-shadow: 0 0 35px rgba(0, 242, 254, 0.6), inset 0 0 20px rgba(0, 242, 254, 0.4); border-color: var(--accent-pink); }
+        }
+
+        /* --- RESPONSIVE DESIGN (MOBILE FIRST) --- */
+        @media (max-width: 968px) {
+            .hero { flex-direction: column; text-align: center; justify-content: center; height: auto; padding-bottom: 50px; }
+            .hero-content { max-width: 100%; order: 2; margin-top: 40px; }
+            .hero-title { font-size: 2.5rem; }
+            .btn-container { justify-content: center; }
+            .hero-img-container { width: 300px; height: 300px; order: 1; }
+            .nav-links { display: none; } /* Simplified for single-code compliance */
+            .timeline-container::after { left: 40px; }
+            .timeline-item { width: 100%; padding-left: 70px; padding-right: 25px; }
+            .timeline-item.right { left: 0; }
+            .left .timeline-dot, .right .timeline-dot { left: 32px; }
+            .sport-container { flex-direction: column; }
+            .footer-grid { flex-direction: column; text-align: center; }
+            .footer-info { text-align: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="custom-cursor" id="cursor"></div>
+    <div class="custom-cursor-blur" id="cursorBlur"></div>
+
+    <div id="loader">
+        <div class="loader-spinner"></div>
+        <div class="loader-text">INITIALIZING SYSTEM...</div>
+    </div>
+
+    <div class="bg-canvas"></div>
+    <div class="nebula-overlay"></div>
+
+    <nav>
+        <a href="#" class="logo">Srjdxnva</a>
+        <ul class="nav-links">
+            <li><a href="#about">Обо мне</a></li>
+            <li><a href="#skills">Навыки</a></li>
+            <li><a href="#projects">Проекты</a></li>
+            <li><a href="#achievements">Достижения</a></li>
+            <li><a href="#contact">Контакты</a></li>
+        </ul>
+    </nav>
+
+    <section class="hero" id="hero">
+        <div class="hero-content">
+            <h1 class="hero-title">Mohira Sirojiddinxonova</h1>
+            <div class="hero-tags">
+                <div class="tag-badge"><i class="fa-solid : code"></i> 👩‍💻 Frontend Developer</div>
+                <div class="tag-badge"><i class="fa-solid : trophy"></i> 🏆 Turon Wrestling Olympiad</div>
+                <div class="tag-badge"><i class="fa-solid : atom"></i> ⚛️ Future React Engineer</div>
+            </div>
+            <p class="hero-desc">
+                Создаю современные веб-приложения, изучаю новые технологии и стремлюсь представлять свою страну на международных IT-олимпиадах.
+            </p>
+            <div class="btn-container">
+                <a href="#projects" class="btn btn-primary">View Portfolio</a>
+                <a href="#contact" class="btn btn-secondary">Contact Me</a>
+            </div>
+        </div>
+
+        <div class="hero-img-container" id="tiltFrame">
+            <div class="hero-glass-frame">
+                <div class="avatar-placeholder">
+                    <i class="fa-solid fa-user-astronaut"></i>
+                    <div class="avatar-scanlines"></div>
+                    <div style="position:absolute; bottom:20px; font-family:var(--font-cyber); font-size:0.8rem; color:var(--primary-neon); letter-spacing:2px;">
+                        MOHIRA_SECURE_ID
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-padding" id="about">
+        <h2 class="section-title">About Me</h2>
+        <div class="about-grid">
+            <div class="glass-card about-card">
+                <i class="fa-solid fa-graduation-cap"></i>
+                <div>
+                    <h3>Mars IT School</h3>
+                    <p>Прогрессивное обучение технологиям будущего</p>
+                </div>
+            </div>
+            <div class="glass-card about-card">
+                <i class="fa-solid fa-laptop-code"></i>
+                <div>
+                    <h3>Frontend Developer</h3>
+                    <p>Специализация на интерактивных интерфейсах</p>
+                </div>
+            </div>
+            <div class="glass-card about-card">
+                <i class="fa-solid fa-user-ninja"></i>
+                <div>
+                    <h3>Turon Wrestling</h3>
+                    <p>Профессиональный спорт, закаляющий характер</p>
+                </div>
+            </div>
+            <div class="glass-card about-card">
+                <i class="fa-solid fa-music"></i>
+                <div>
+                    <h3>Makan & Navai</h3>
+                    <p>Музыкальный вайб для кодинга</p>
+                </div>
+            </div>
+            <div class="glass-card about-card">
+                <i class="fa-solid fa-cake-candles"></i>
+                <div>
+                    <h3>15 Years Old</h3>
+                    <p>Возраст больших амбиций и открытий</p>
+                </div>
+            </div>
+            <div class="glass-card about-card">
+                <i class="fa-solid fa-book-bookmark"></i>
+                <div>
+                    <h3>Grade 9 Student</h3>
+                    <p>Академическая база и саморазвитие</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-padding" id="skills">
+        <h2 class="section-title">Skills & Technologies</h2>
+        <div class="skills-grid">
+            <div class="glass-card skill-card" style="color: #e34c26;">
+                <div class="skill-icon"><i class="fa-brands fa-html5"></i></div>
+                <div class="skill-name">HTML5</div>
+                <div class="progress-bar-wrap">
+                    <div class="progress-bar" data-progress="95%"></div>
+                </div>
+                <span style="display:block; margin-top:10px; font-family:var(--font-cyber);">95%</span>
+            </div>
+            <div class="glass-card skill-card" style="color: #264de4;">
+                <div class="skill-icon"><i class="fa-brands fa-css3-alt"></i></div>
+                <div class="skill-name">CSS3</div>
+                <div class="progress-bar-wrap">
+                    <div class="progress-bar" data-progress="92%"></div>
+                </div>
+                <span style="display:block; margin-top:10px; font-family:var(--font-cyber);">92%</span>
+            </div>
+            <div class="glass-card skill-card" style="color: #f7df1e;">
+                <div class="skill-icon"><i class="fa-brands fa-square-js"></i></div>
+                <div class="skill-name">JavaScript</div>
+                <div class="progress-bar-wrap">
+                    <div class="progress-bar" data-progress="88%"></div>
+                </div>
+                <span style="display:block; margin-top:10px; font-family:var(--font-cyber);">88%</span>
+            </div>
+            <div class="glass-card skill-card" style="color: #61dbfb;">
+                <div class="skill-icon"><i class="fa-brands fa-react"></i></div>
+                <div class="skill-name">React</div>
+                <div class="progress-bar-wrap">
+                    <div class="progress-bar" data-progress="85%"></div>
+                </div>
+                <span style="display:block; margin-top:10px; font-family:var(--font-cyber);">85%</span>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-padding" id="projects">
+        <h2 class="section-title">Featured Projects</h2>
+        <div class="projects-grid">
+            <div class="glass-card project-card">
+                <div class="project-img-sim">
+                    <i class="fa-solid fa-browser"></i>
+                    <div class="project-tech-floating">
+                        <span class="tech-pill">HTML</span><span class="tech-pill">CSS</span><span class="tech-pill">JS</span>
+                    </div>
+                </div>
+                <div class="project-info">
+                    <h3 class="project-title">Modern Business Landing</h3>
+                    <p class="project-desc">Премиальный посадочный сайт для технологического бизнеса со сложной сеткой и анимациями.</p>
+                    <a href="#" class="btn btn-secondary" style="padding: 10px 20px; font-size:0.75rem; width:fit-content; border-radius:10px;">View Project</a>
+                </div>
+            </div>
+            <div class="glass-card project-card">
+                <div class="project-img-sim">
+                    <i class="fa-solid fa-utensils"></i>
+                    <div class="project-tech-floating">
+                        <span class="tech-pill">HTML</span><span class="tech-pill">CSS</span><span class="tech-pill">JS</span>
+                    </div>
+                </div>
+                <div class="project-info">
+                    <h3 class="project-title">Restaurant Website</h3>
+                    <p class="project-desc">Интерактивный сайт ресторана с онлайн-меню, корзиной и адаптивной галереей блюд.</p>
+                    <a href="#" class="btn btn-secondary" style="padding: 10px 20px; font-size:0.75rem; width:fit-content; border-radius:10px;">View Project</a>
+                </div>
+            </div>
+            <div class="glass-card project-card">
+                <div class="project-img-sim">
+                    <i class="fa-solid fa-shirt"></i>
+                    <div class="project-tech-floating">
+                        <span class="tech-pill">HTML</span><span class="tech-pill">CSS</span>
+                    </div>
+                </div>
+                <div class="project-info">
+                    <h3 class="project-title">Fashion Store Website</h3>
+                    <p class="project-desc">Стильный концепт интернет-магазина одежды высокой моды. Упор на чистую и дорогую UI/UX графику.</p>
+                    <a href="#" class="btn btn-secondary" style="padding: 10px 20px; font-size:0.75rem; width:fit-content; border-radius:10px;">View Project</a>
+                </div>
+            </div>
+            <div class="glass-card project-card">
+                <div class="project-img-sim">
+                    <i class="fa-solid fa-id-card"></i>
+                    <div class="project-tech-floating">
+                        <span class="tech-pill">React</span><span class="tech-pill">CSS</span>
+                    </div>
+                </div>
+                <div class="project-info">
+                    <h3 class="project-title">React Portfolio</h3>
+                    <p class="project-desc">Компонентное динамическое портфолио с реактивным управлением состояниями элементов.</p>
+                    <a href="#" class="btn btn-secondary" style="padding: 10px 20px; font-size:0.75rem; width:fit-content; border-radius:10px;">View Project</a>
+                </div>
+            </div>
+            <div class="glass-card project-card">
+                <div class="project-img-sim">
+                    <i class="fa-solid fa-user-graduate"></i>
+                    <div class="project-tech-floating">
+                        <span class="tech-pill">HTML</span><span class="tech-pill">CSS</span><span class="tech-pill">JS</span>
+                    </div>
+                </div>
+                <div class="project-info">
+                    <h3 class="project-title">Educational Platform</h3>
+                    <p class="project-desc">Интерфейс личного кабинета онлайн-платформы обучения с аналитикой успеваемости.</p>
+                    <a href="#" class="btn btn-secondary" style="padding: 10px 20px; font-size:0.75rem; width:fit-content; border-radius:10px;">View Project</a>
+                </div>
+            </div>
+            <div class="glass-card project-card">
+                <div class="project-img-sim">
+                    <i class="fa-solid fa-plane"></i>
+                    <div class="project-tech-floating">
+                        <span class="tech-pill">HTML</span><span class="tech-pill">CSS</span><span class="tech-pill">JS</span>
+                    </div>
+                </div>
+                <div class="project-info">
+                    <h3 class="project-title">Travel Agency Website</h3>
+                    <p class="project-desc">Платформа поиска туров с продвинутыми фильтрами и картами дестинаций.</p>
+                    <a href="#" class="btn btn-secondary" style="padding: 10px 20px; font-size:0.75rem; width:fit-content; border-radius:10px;">View Project</a>
+                </div>
+            </div>
+            <div class="glass-card project-card">
+                <div class="project-img-sim">
+                    <i class="fa-solid fa-chart-line"></i>
+                    <div class="project-tech-floating">
+                        <span class="tech-pill">React</span><span class="tech-pill">JS</span>
+                    </div>
+                </div>
+                <div class="project-info">
+                    <h3 class="project-title">Digital Marketing Agency</h3>
+                    <p class="project-desc">Одностраничное корпоративное приложение со сложной интерактивной инфографикой.</p>
+                    <a href="#" class="btn btn-secondary" style="padding: 10px 20px; font-size:0.75rem; width:fit-content; border-radius:10px;">View Project</a>
+                </div>
+            </div>
+            <div class="glass-card project-card">
+                <div class="project-img-sim">
+                    <i class="fa-solid fa-medal"></i>
+                    <div class="project-tech-floating">
+                        <span class="tech-pill">React</span><span class="tech-pill">CSS</span><span class="tech-pill">JS</span>
+                    </div>
+                </div>
+                <div class="project-info">
+                    <h3 class="project-title">Olympiad Portfolio Website</h3>
+                    <p class="project-desc">Этот самый передовой сайт, разработанный по канонам победителей Awwwards.</p>
+                    <a href="#" class="btn btn-secondary" style="padding: 10px 20px; font-size:0.75rem; width:fit-content; border-radius:10px;">View Project</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-padding" id="achievements">
+        <h2 class="section-title">System Metrics & Achievements</h2>
+        <div class="achievements-grid">
+            <div class="glass-card achieve-card">
+                <i class="fa-solid fa-award achieve-icon"></i>
+                <span class="counter" data-target="19">0</span>
+                <span class="achieve-text">Turon Wrestling Olympiad </span>
+            </div>
+            <div class="glass-card achieve-card">
+                <i class="fa-solid fa-user-shield achieve-icon"></i>
+                <span class="counter" data-target="100">0</span>
+                <span class="achieve-text">Turon Wrestling Student</span>
+            </div>
+            <div class="glass-card achieve-card">
+                <i class="fa-solid fa-code-branch achieve-icon"></i>
+                <span class="counter" data-target="150">0</span>
+                <span class="achieve-text">Frontend Contributions</span>
+            </div>
+            <div class="glass-card achieve-card">
+                <i class="fa-solid fa-rocket achieve-icon"></i>
+                <span class="counter" data-target="2026">0</span>
+                <span class="achieve-text">Future Software Eng. Ready</span>
+            </div>
+            <div class="glass-card achieve-card">
+                <i class="fa-solid fa-school achieve-icon"></i>
+                <span class="counter" data-target="12">0</span>
+                <span class="achieve-text">Mars IT Months</span>
+            </div>
+            <div class="glass-card achieve-card">
+                <i class="fa-solid fa-star achieve-icon"></i>
+                <span class="counter" data-target="365">0</span>
+                <span class="achieve-text">Continuous Learning Days</span>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-padding">
+        <h2 class="section-title">Development Timeline</h2>
+        <div class="timeline-container">
+            <div class="timeline-item left">
+                <div class="timeline-dot"></div>
+                <div class="glass-card timeline-content">
+                    <div class="timeline-date">2024</div>
+                    <h4>Начало пути</h4>
+                    <p>Первое знакомство с кодом, алгоритмами и логикой программирования.</p>
+                </div>
+            </div>
+            <div class="timeline-item right">
+                <div class="timeline-dot"></div>
+                <div class="glass-card timeline-content">
+                    <div class="timeline-date">2025</div>
+                    <h4>Изучение HTML & CSS</h4>
+                    <p>Проектирование разметки, работа со сложными дизайн-системами и адаптивной версткой.</p>
+                </div>
+            </div>
+            <div class="timeline-item left">
+                <div class="timeline-dot"></div>
+                <div class="glass-card timeline-content">
+                    <div class="timeline-date">2025</div>
+                    <h4>Освоение JavaScript</h4>
+                    <p>Оживление страниц, создание логики работы приложений, манипуляции с DOM-деревом.</p>
+                </div>
+            </div>
+            <div class="timeline-item right">
+                <div class="timeline-dot"></div>
+                <div class="glass-card timeline-content">
+                    <div class="timeline-date">2026</div>
+                    <h4>Погружение в React</h4>
+                    <p>Разработка мощных SPA на базе стейтов, хуков и компонентной архитектуры.</p>
+                </div>
+            </div>
+            <div class="timeline-item left">
+                <div class="timeline-dot"></div>
+                <div class="glass-card timeline-content">
+                    <div class="timeline-date">2026</div>
+                    <h4>Подготовка к IT Олимпиаде</h4>
+                    <p>Сложные алгоритмические задачи, оптимизация UX/UI и бенчмаркинг кода.</p>
+                </div>
+            </div>
+            <div class="timeline-item right">
+                <div class="timeline-dot"></div>
+                <div class="glass-card timeline-content">
+                    <div class="timeline-date">Будущее</div>
+                    <h4>Frontend Engineer</h4>
+                    <p>Проектирование мировых высоконагруженных интерфейсов и экосистем.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-padding">
+        <h2 class="section-title">Favorite Soundtracks</h2>
+        <div class="music-grid">
+            <div class="glass-card player-card">
+                <div class="player-disk"><i class="fa-solid fa-compact-disc"></i></div>
+                <div>
+                    <h4 style="font-family: var(--font-cyber);">Makan</h4>
+                    <div class="player-controls">
+                        <i class="fa-solid fa-backward-step"></i>
+                        <i class="fa-solid fa-play" style="color:var(--primary-neon);"></i>
+                        <i class="fa-solid fa-forward-step"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="glass-card player-card">
+                <div class="player-disk"><i class="fa-solid fa-compact-disc"></i></div>
+                <div>
+                    <h4 style="font-family: var(--font-cyber);">Xcho</h4>
+                    <div class="player-controls">
+                        <i class="fa-solid fa-backward-step"></i>
+                        <i class="fa-solid fa-play" style="color:var(--primary-neon);"></i>
+                        <i class="fa-solid fa-forward-step"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="glass-card player-card">
+                <div class="player-disk"><i class="fa-solid fa-compact-disc"></i></div>
+                <div>
+                    <h4 style="font-family: var(--font-cyber);">Navai</h4>
+                    <div class="player-controls">
+                        <i class="fa-solid fa-backward-step"></i>
+                        <i class="fa-solid fa-play" style="color:var(--primary-neon);"></i>
+                        <i class="fa-solid fa-forward-step"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-padding">
+        <h2 class="section-title">Информация о моем спорте</h2>
+        <div class="sport-container">
+            <div class="sport-graphic">
+                <i class="fa-solid fa-yin-yang"></i>
+                <h3 class="neon-text-blue" style="font-family:var(--font-cyber);">TURON WRESTLING</h3>
+            </div>
+            <div class="sport-info">
+                <h3>Дисциплина рождает чемпионов</h3>
+                <p class="sport-motto">
+                    "Национальная борьба Turon — это не просто спорт, это философия силы духа, выносливости и тактического мышления. Каждый выход на ковер учит анализировать противника так же быстро, как компилятор анализирует строчки кода. Борьба закаляет волю к победе, которая помогает мне преодолевать любые сложности в Frontend-разработке."
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-padding" id="contact">
+        <h2 class="section-title">Для связи со мной напишите о себе</h2>
+        <div class="glass-card contact-wrapper">
+            <form id="contactForm" onsubmit="event.preventDefault();">
+                <div class="form-group">
+                    <input type="text" class="form-input" id="name" placeholder=" " required>
+                    <label for="name">Name</label>
+                </div>
+                <div class="form-group">
+                    <input type="email" class="form-input" id="email" placeholder=" " required>
+                    <label for="email">Email</label>
+                </div>
+                <div class="form-group">
+                    <textarea class="form-input" id="message" rows="4" placeholder=" " required></textarea>
+                    <label for="message">Message</label>
+                </div>
+            </form>
+
+            <div class="tg-btn-wrap">
+                <a href="https://t.me/mohiras_08" target="_blank" class="tg-cyber-btn">
+                    <div class="tg-icon-box">
+                        <i class="fa-brands fa-telegram"></i>
+                    </div>
+                    <span>@mohiras_08</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-info">
+                <h4>Mohira Sirojiddinxonova</h4>
+                <p>Mars IT School Student | Frontend Engineer</p>
+            </div>
+            <div style="font-family:var(--font-cyber); font-size:0.9rem;">
+                Telegram: <span class="neon-text-blue">@mohiras_08</span>
+            </div>
+        </div>
+        <div class="copyright">
+            &copy; 2026 All Rights Reserved | Designed for Global IT Olympiad
+        </div>
+    </footer>
+
+    <script>
+        // 1. Loader dismissal
+        window.addEventListener('load', () => {
+            const loader = document.getElementById('loader');
+            setTimeout(() => {
+                loader.style.opacity = '0';
+                setTimeout(() => loader.style.display = 'none', 500);
+                
+                // Animate Skills Progress bars on load
+                document.querySelectorAll('.progress-bar').forEach(bar => {
+                    bar.style.width = bar.getAttribute('data-progress');
+                });
+                
+                // Trigger counters
+                animateCounters();
+            }, 1000);
+        });
+
+        // 2. Custom Intelligent Cursor
+        const cursor = document.getElementById('cursor');
+        const cursorBlur = document.getElementById('cursorBlur');
+        document.addEventListener('mousemove', (e) => {
+            cursor.style.left = e.clientX + 'px';
+            cursor.style.top = e.clientY + 'px';
+            
+            cursorBlur.style.left = e.clientX + 'px';
+            cursorBlur.style.top = e.clientY + 'px';
+        });
+
+        // 3. 3D Hover Parallax Effect on Photo Frame
+        const frame = document.getElementById('tiltFrame');
+        document.addEventListener('mousemove', (e) => {
+            const xAxis = (window.innerWidth / 2 - e.pageX) / 25;
+            const yAxis = (window.innerHeight / 2 - e.pageY) / 25;
+            frame.style.transform = `rotateY(${xAxis}deg) rotateX(${yAxis}deg)`;
+        });
+
+        // 4. Achievement Numbers Counter Animation
+        function animateCounters() {
+            const counters = document.querySelectorAll('.counter');
+            counters.forEach(counter => {
+                const target = +counter.getAttribute('data-target');
+                const speed = target / 50 || 1;
+                const updateCount = () => {
+                    const count = +counter.innerText;
+                    if (count < target) {
+                        counter.innerText = Math.ceil(count + speed);
+                        setTimeout(updateCount, 30);
+                    } else {
+                        counter.innerText = target + (target === 100 ? '%' : '');
+                    }
+                };
+                updateCount();
+            });
+        }
+
+        // 5. ScrollReveal Configurations (Award winning smooth entrances)
+        ScrollReveal().reveal('.glass-card', {
+            delay: 200,
+            distance: '50px',
+            origin: 'bottom',
+            duration: 1000,
+            opacity: 0,
+            interval: 100
+        });
+        ScrollReveal().reveal('.hero-content', { delay: 100, origin: 'left', distance: '80px', duration: 1200 });
+        ScrollReveal().reveal('.hero-img-container', { delay: 100, origin: 'right', distance: '80px', duration: 1200 });
+        ScrollReveal().reveal('.section-title', { delay: 100, scale: 0.9, duration: 800 });
+    </script>
+</body>
+</html>
